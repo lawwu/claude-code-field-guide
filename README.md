@@ -7,10 +7,11 @@ I originally had this sorted in order of importance but decided to map it accord
 # Current Agentic Coding Stack
 
 - Harness: 
-    - [Claude Code](https://code.claude.com/docs/en/quickstart) TUI, 60% in iTerm2, 40% in the VS Code Terminal (not the IDE Extension) for situations where I want to understand the code though. 
+    - [Claude Code Desktop](https://code.claude.com/docs/en/desktop) (the Code tab in the Claude desktop app) about 95% of the time.
+    - [Claude Code](https://code.claude.com/docs/en/quickstart) CLI the other 5%, in [Ghostty](https://ghostty.org/).
     - [Claude Cowork](https://www.anthropic.com/product/claude-cowork) for non-coding tasks like making videos. This is the [first one I made](https://lawrencewu.net/posts/2026-03-18-brisket-breakdown/) where default Cowork just uses Python and `ffmpeg`. But I learned about [remotion](https://github.com/remotion-dev/remotion) and have successfully used it to make travel recap videos for my family.
     - I like to use [Codex](https://github.com/openai/codex) to review Claude's output
-- Models: [Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6) 200k context window version
+- Models: Claude Opus 5.5 (`claude-opus-5-5`) is my daily driver.
 - Planning:
     - I liked to use Claude's plan mode for medium-larger projects but Matt Pocock's [`/grill-me`](https://github.com/mattpocock/skills/blob/main/grill-me/SKILL.md) skill is better. It asks you more questions.
 - Skills / Plugins
@@ -19,21 +20,15 @@ I originally had this sorted in order of importance but decided to map it accord
     - [agentic-ml-plugin](https://github.com/lawwu/agentic-ml-plugin) - Skills for the machine learning lifecycle. 
     - [`/commit-commands`](https://github.com/anthropics/claude-code/blob/main/plugins/commit-commands/README.md)
 - [Claude Code Github Action](https://github.com/anthropics/claude-code-action) for PR Reviews, small features, skill reviews
-- [MacWhisper](https://goodsnooze.gumroad.com/l/macwhisper) - for voice to text prompting
-- [Obsidian](https://obsidian.md/) - I used to use Workflowy as a [PKM](https://en.wikipedia.org/wiki/Personal_knowledge_management) but switched to Obsidian because it was markdown based and hence more AI-friendly. Claude Code can have it's own PKM.
-- [OpenClaw](https://github.com/openclaw/openclaw)
+- Speech to text prompting - built into Claude Desktop now. I used to use [MacWhisper](https://goodsnooze.gumroad.com/l/macwhisper) for this.
+- Claude Code as a personal agent (similar to Duet, Muse, Dots, Grok Bot, Instinct, etc), just connect it to GitHub, see [Creating Useful Custom Assistants - Claude Code and GitHub is All You Need](https://lawrencewu.net/posts/2026-08-17-custom-assistants-homeschool-agent/)
+- Memory / External Knowledge Bases
+    - [Obsidian](https://obsidian.md/) - I used to use Workflowy as a [PKM](https://en.wikipedia.org/wiki/Personal_knowledge_management) but switched to Obsidian because it was markdown based and hence more AI-friendly. Claude Code can have it's own PKM.
+    - See [External Memory is important for both people and AI - Part 1 (People)](https://lawrencewu.net/posts/2026-08-31-external-memory-people-ai-part-1/)
+    - See [External Memory is important for both people and AI - Part 2 (AI Agents)](https://lawrencewu.net/posts/2026-10-20-external-memory-people-ai-part-2/)
 
 # Things I'd like to try
 
-- [caveman](https://github.com/JuliusBrussee/caveman)
-- [/write-a-prd, /prd-to-issues](https://x.com/mattpocockuk/status/2040054706928578851) - after finding out /grill-me was useful
-- [Channels](https://code.claude.com/docs/en/channels) (OpenClaw like feature): 
-- `/voice` - voice mode, this is not transcribing text
-- [Cat Wu's favorite commands](https://x.com/_catwu/status/2032499411230785661)
-    - `!` prefix runs bash inline. the command + output land in context
-    - `ctrl+s` stashes your draft. type something else, submit, and it pops back
-    - `ctrl+g` opens the prompt (or plan) in $EDITOR for bigger edits
-- [`/adversarial-review`](https://skills.sh/poteto/noodle/adversarial-review)
 
 # Things I've Stopped Doing
 
@@ -43,7 +38,7 @@ I originally had this sorted in order of importance but decided to map it accord
 # [Core Concepts - How Claude Code Works](https://code.claude.com/docs/en/how-claude-code-works)
 
 - Understand the components of the [agentic loop](https://code.claude.com/docs/en/how-claude-code-works#the-agentic-loop): models that reason and tools.
-    - Understand the [LLMs](https://code.claude.com/docs/en/how-claude-code-works#models) that are available to Claude Code. You can set default models in your `~/.claude/settings.json`. These are the available [models](https://code.claude.com/docs/en/model-config#model-aliases). I generally use `opus`. `opusplan` uses `opus` during plan mode and `sonnet` for execution. Sonnet and Opus have 1 million context window versions with the suffix `[1m]`.
+    - Understand the [LLMs](https://code.claude.com/docs/en/how-claude-code-works#models) that are available to Claude Code. You can set default models in your `~/.claude/settings.json`. These are the available [models](https://code.claude.com/docs/en/model-config#model-aliases). I generally use `opus`, which is Opus 5.5 for me now. `opusplan` uses `opus` during plan mode and `sonnet` for execution. Sonnet and Opus have 1 million context window versions with the suffix `[1m]`.
     - Understand the [built-in tools](https://code.claude.com/docs/en/how-claude-code-works#tools) Claude Code has access to. When running Claude Code locally, Claude has tools to do file operations, search, execute commands, web utilities and [code intelligence](https://code.claude.com/docs/en/discover-plugins#code-intelligence) like language servers. I think the most important innovation Claude Code made was giving it the `Bash` tool. This allows Claude to execute any Bash command or use any CLI which gives it access to thousands of tools.
     - **Keep your understanding of the agent harness up to date**: I read the Claude Code [CHANGELOG](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) periodically. Also the Claude Code docs are really good: [overview](https://code.claude.com/docs/en/overview), [skills](https://code.claude.com/docs/en/skills), For examlpe Prompt Caching was something I learned about recently: ([Day 15 Tip](https://lawwu.github.io/posts/2026-02-11-claude-code-agentic-coding/#day-15---prompt-caching))
     **Know the difference between the model and the harness**: Improvements can come from the underlying model, the CLI harness, or both. ([Day 10 Tip](https://lawwu.github.io/posts/2026-02-11-claude-code-agentic-coding/#day-10-llm-vs-agentic-harness))
@@ -73,7 +68,7 @@ You can run Claude Code in your Github Actions. Anthropic has an official action
 
 The Claude Code Github Action is another agentic harness. Notably the Github Action is wrapping the Claude Code SDK using the [Agent SDK](https://github.com/anthropics/claude-agent-sdk-python) under the hood with a custom prompt specifically for Github. For example it largely communicates through Github Issues. But it’s amazing just to see the checklist update in realtime and also a link to create a PR from the branch Claude made. It’s pretty easy to setup. You can even use Claude Code to set this up for you in your Github repo. The Claude Code Action team has a couple examples: [claude-review.yml](https://github.com/anthropics/claude-code-action/blob/main/.github/workflows/claude-review.yml) and [issue-triage.yml](https://github.com/anthropics/claude-code-action/blob/main/.github/workflows/issue-triage.yml). I find perusing Anthropic (and OpenAI) repos I learn quite a bit. The system prompt for the Claude Code Action is interesting too. ([Day 13 Tip](https://lawwu.github.io/posts/2026-02-11-claude-code-agentic-coding/#day-13-claude-code-github-actions))
 
-It's important to **choose the right interface**: The terminal UI (TUI) is thinner and more explicit; IDE extensions add convenience but may silently add context. ([Day 11 Tip](https://lawwu.github.io/posts/2026-02-11-claude-code-agentic-coding/#day-11-terminal-vs-vs-code-extension)). I still prefer the TUI. I do think each of the above interfaces is a somewhat distinct agent harness.
+It's important to **choose the right interface**: The terminal UI (TUI) is thinner and more explicit; IDE extensions add convenience but may silently add context. ([Day 11 Tip](https://lawwu.github.io/posts/2026-02-11-claude-code-agentic-coding/#day-11-terminal-vs-vs-code-extension)). I used to prefer the TUI, but now I use Claude Code Desktop almost all the time. I do think each of the above interfaces is a somewhat distinct agent harness.
 
 ![](./images/cc_day11_agentic_harness.png)
 
