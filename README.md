@@ -21,20 +21,14 @@ I originally had this sorted in order of importance but decided to map it accord
     - [`/commit-commands`](https://github.com/anthropics/claude-code/blob/main/plugins/commit-commands/README.md)
 - [Claude Code Github Action](https://github.com/anthropics/claude-code-action) for PR Reviews, small features, skill reviews
 - Speech to text prompting - built into Claude Desktop now. I used to use [MacWhisper](https://goodsnooze.gumroad.com/l/macwhisper) for this.
-- [Obsidian](https://obsidian.md/) - I used to use Workflowy as a [PKM](https://en.wikipedia.org/wiki/Personal_knowledge_management) but switched to Obsidian because it was markdown based and hence more AI-friendly. Claude Code can have it's own PKM.
-- [OpenClaw](https://github.com/openclaw/openclaw)
+- Claude Code as a personal agent (similar to Duet, Muse, Dots, Grok Bot, Instinct, etc), just connect it to GitHub, see [Creating Useful Custom Assistants - Claude Code and GitHub is All You Need](https://lawrencewu.net/posts/2026-08-17-custom-assistants-homeschool-agent/)
+- Memory / External Knowledge Bases
+    - [Obsidian](https://obsidian.md/) - I used to use Workflowy as a [PKM](https://en.wikipedia.org/wiki/Personal_knowledge_management) but switched to Obsidian because it was markdown based and hence more AI-friendly. Claude Code can have it's own PKM.
+    - See [External Memory is important for both people and AI - Part 1 (People)](https://lawrencewu.net/posts/2026-08-31-external-memory-people-ai-part-1/)
+    - See [External Memory is important for both people and AI - Part 2 (AI Agents)](https://lawrencewu.net/posts/2026-10-20-external-memory-people-ai-part-2/)
 
 # Things I'd like to try
 
-- [caveman](https://github.com/JuliusBrussee/caveman)
-- [/write-a-prd, /prd-to-issues](https://x.com/mattpocockuk/status/2040054706928578851) - after finding out /grill-me was useful
-- [Channels](https://code.claude.com/docs/en/channels) (OpenClaw like feature): 
-- `/voice` - voice mode, this is not transcribing text
-- [Cat Wu's favorite commands](https://x.com/_catwu/status/2032499411230785661)
-    - `!` prefix runs bash inline. the command + output land in context
-    - `ctrl+s` stashes your draft. type something else, submit, and it pops back
-    - `ctrl+g` opens the prompt (or plan) in $EDITOR for bigger edits
-- [`/adversarial-review`](https://skills.sh/poteto/noodle/adversarial-review)
 
 # Things I've Stopped Doing
 
