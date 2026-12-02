@@ -11,7 +11,7 @@ I originally had this sorted in order of importance but decided to map it accord
     - [Claude Code](https://code.claude.com/docs/en/quickstart) CLI the other 5%, in [Ghostty](https://ghostty.org/).
     - [Claude Cowork](https://www.anthropic.com/product/claude-cowork) for non-coding tasks like making videos. This is the [first one I made](https://lawrencewu.net/posts/2026-03-18-brisket-breakdown/) where default Cowork just uses Python and `ffmpeg`. But I learned about [remotion](https://github.com/remotion-dev/remotion) and have successfully used it to make travel recap videos for my family.
     - I like to use [Codex](https://github.com/openai/codex) to review Claude's output
-- Models: Claude Opus 5.5 (`claude-opus-5-5`) is my daily driver. Before that it was [Claude Opus 4.6](https://www.anthropic.com/news/claude-opus-4-6), the 200k context window version.
+- Models: Claude Opus 5.5 (`claude-opus-5-5`) is my daily driver.
 - Planning:
     - I liked to use Claude's plan mode for medium-larger projects but Matt Pocock's [`/grill-me`](https://github.com/mattpocock/skills/blob/main/grill-me/SKILL.md) skill is better. It asks you more questions.
 - Skills / Plugins
